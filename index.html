@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizBot Playground</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <h1>QuizBot Playground</h1>
+          <p>
+            Pick a category, toggle some power-ups, and see how high you can score!
+            Every quiz is packed with fun facts, streak bonuses, and lightning
+            challenges.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="random-play" class="pill-button">
+            Surprise me ✨
+          </button>
+          <button id="clear-highscores" class="ghost-button">
+            Reset highscores
+          </button>
+        </div>
+      </header>
+
+      <section class="options-panel">
+        <h2>Fun Options</h2>
+        <div class="options-grid">
+          <label class="option-toggle">
+            <input type="checkbox" id="option-shuffle" checked />
+            <span>Shuffle questions</span>
+          </label>
+          <label class="option-toggle">
+            <input type="checkbox" id="option-timer" />
+            <span>Lightning timer (20s)</span>
+          </label>
+          <label class="option-toggle">
+            <input type="checkbox" id="option-streak" checked />
+            <span>Streak doubler</span>
+          </label>
+          <label class="option-toggle">
+            <input type="checkbox" id="option-facts" checked />
+            <span>Show fun facts</span>
+          </label>
+          <label class="option-toggle">
+            <input type="checkbox" id="option-quick" />
+            <span>Quick play (5 questions)</span>
+          </label>
+          <label class="option-toggle">
+            <input type="checkbox" id="option-audio" />
+            <span>Cheer me on (sound fx)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="categories">
+        <h2>Choose a category</h2>
+        <div id="category-grid" class="category-grid"></div>
+      </section>
+
+      <section id="quiz-screen" class="quiz-screen hidden" aria-live="polite">
+        <div class="quiz-top">
+          <button id="back-button" class="ghost-button">← All categories</button>
+          <div class="scoreboard">
+            <div>
+              <span id="score-label">Score:</span>
+              <strong id="score-value">0</strong>
+            </div>
+            <div>
+              <span id="streak-label">Streak:</span>
+              <strong id="streak-value">0</strong>
+            </div>
+            <div>
+              <span id="highscore-label">Highscore:</span>
+              <strong id="highscore-value">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-body">
+          <div class="question-meta">
+            <h2 id="quiz-title"></h2>
+            <div class="question-progress">
+              <span id="question-counter">1 / 1</span>
+              <div class="progress-bar">
+                <div id="progress-fill"></div>
+              </div>
+            </div>
+            <div id="timer" class="timer hidden">20</div>
+          </div>
+
+          <div class="question-card">
+            <p id="question-text"></p>
+            <ul id="choices" class="choices"></ul>
+          </div>
+
+          <div id="fun-fact" class="fun-fact hidden"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button id="next-button" class="pill-button" disabled>Next question</button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="result-screen hidden">
+        <div class="result-card">
+          <h2>Quiz complete 🎉</h2>
+          <p id="result-summary"></p>
+          <div class="result-actions">
+            <button id="replay-button" class="pill-button">Replay category</button>
+            <button id="new-category-button" class="ghost-button">
+              Pick another category
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
